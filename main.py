@@ -12,14 +12,27 @@ Standard library only; no network access.
 
 import os
 
-LINE = (
-    "I opened 47 tabs because the typo might be load-bearing \u2014 "
-    "tab 31 is a 2014 forum thread warning that moving that comma "
-    "once took down a man's whole weekend."
+SEGMENTS = (
+    "I opened 47 tabs because the typo might be load-bearing \u2014 ",
+    "tab 31 is a 2014 forum thread warning that moving that comma ",
+    "once took down a man's whole weekend.",
 )
 
 
+def assemble_line():
+    """Join the fixed segments into the single comedy line."""
+    line = "".join(SEGMENTS)
+    if not line.endswith("."):
+        raise ValueError("line must end with a full stop")
+    return line
+
+
+LINE = assemble_line()
+
+
 def main():
+    if len(LINE) != 156 or "\n" in LINE:
+        raise ValueError("entry line must be exactly 156 chars, one line")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     dst = os.path.join(out_dir, "entry.txt")
